@@ -1,0 +1,18 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "فروشگاه من";
+}
+
+<div class="container my-4">
+    <div class="text-center mb-4">
+        <h1 class="display-5">به فروشگاه ما خوش آمدید</h1>
+        <p class="text-muted">لیست محصولات موجود را مشاهده کنید</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <partial Name = "_BoxProduct" model="@item"/>
+        }
+    </div>
+</div>

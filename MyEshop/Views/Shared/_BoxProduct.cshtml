@@ -1,0 +1,19 @@
+﻿@model Product
+<div class="col-4">
+    <div class="card h-100 shadow-sm border-0">
+        <img src="~/images/@(Model.Id).jpg" class="card-img-top img-fluid img-thumbnail"
+             alt="@Model.Name"
+             onerror="this.onerror=null;this.src='/images/placeholder.jpg';"
+             style="height: 180px; object-fit: cover;">
+
+        <div class="card-body d-flex flex-column">
+            <h5 class="card-title">@Model.Name</h5>
+            <p class="card-text text-truncate">@Model.Description</p>
+            <div class="mt-auto">
+                <a asp-action="Detail" asp-controller="Home" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">
+                    مشاهده جزئیات
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

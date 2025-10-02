@@ -1,0 +1,40 @@
+﻿@model Order
+@{
+    ViewData["Title"] = "سبد کالا";
+}
+@if (Model != null)
+{
+    <table class="table table-striped table-bordered text-center align-middle">
+        <thead class="thead-dark">
+            <tr>
+                <th>نام محصول</th>
+                <th>تعداد</th>
+                <th>قیمت کل</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@(item.Product.Name)</td>
+                    <td>@item.Count</td>
+                    <td>@(item.Count * item.Price)</td>
+                    <td>
+                        <a class="btn btn-sm btn-danger" asp-action="RemoveCart" asp-route-detailId="@item.DetailId">
+                            حذف <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h5 class="text-end mt-3">
+        جمع کل: <span class="fw-bold text-success">@Model.OrderDetails.Sum(o=>o.Count*o.Price)</span>
+    </h5>
+}
+else
+{
+    <div class="alert alert-danger"> فاکتوری یافت نشد</div>
+}

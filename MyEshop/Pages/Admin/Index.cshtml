@@ -1,0 +1,47 @@
+﻿@page
+@model MyEshop.Pages.Admin.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Index";
+}
+<h1>لیست کالاها</h1>
+<hr />
+<p class="d-flex gap-2">
+    <a asp-page="Add" class="myButton">افزودن کالا</a>
+    <a asp-page="AddCategory" class="myButton">افزودن دسته‌بندی</a>
+</p>
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>تصویر</th>
+            <th>نام</th>
+            <th>قیمت</th>
+            <th>دستور</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Products)
+        {
+            <tr>
+                <td>
+                    <img src="/images/@(item.Id).jpg" style="max-width:200px" />
+                </td>
+                <td>
+                    @item.Name
+                </td>
+                <td>@item.Item.Price</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a asp-page="Edit1" asp-route-id="@item.Id" class="btn btn-primary">
+                            <i class="bi bi-pencil"></i> ویرایش
+                        </a>
+                        <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> حذف
+                        </a>
+                    </div>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

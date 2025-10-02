@@ -1,0 +1,12 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = ViewData["GropName"];
+}
+
+<h1>محصولات گروه @ViewData["GropName"]</h1>
+<div class="row">
+    @foreach( var item in Model)
+    {
+        <partial Name="_BoxProduct" model="@item" />
+    }
+</div>
