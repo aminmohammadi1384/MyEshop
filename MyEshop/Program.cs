@@ -12,9 +12,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 #region Db Context
-builder.Services.AddDbContext<MyEshopContext>(Options =>
+builder.Services.AddDbContext<MyEshopContext>(options =>
 {
-    Options.UseSqlServer("Data Source=.;Initial Catalog=EshopCore_DB;Integrated Security=True;TrustServerCertificate=True");
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 #endregion
 
